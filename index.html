@@ -66,23 +66,26 @@ function saveData(){
         deadline: document.getElementById("deadline").value
     };
 
-    var req = createPUTRequest(
-        connToken,
-        JSON.stringify(jsonStr),
-        dbName,
-        relName
-    );
+    try {
+        var req = createPUTRequest(
+            connToken,
+            JSON.stringify(jsonStr),
+            dbName,
+            relName
+        );
 
-    jQuery.ajaxSetup({async:false});
+        jQuery.ajaxSetup({async:false});
 
-    var result = executeCommandAtGivenBaseUrl(
-        req,
-        "http://api.login2explore.com:5577",
-        "/api/iml"
-    );
+        var result = executeCommandAtGivenBaseUrl(
+            req,
+            "http://api.login2explore.com:5577",
+            "/api/iml"
+        );
 
-    alert("Data Saved Successfully");
-
+        alert("Data Saved Successfully");
+    } catch (e) {
+        alert("Error saving data: " + e.message);
+    }
 }
 
 function updateData(){
@@ -95,24 +98,27 @@ function updateData(){
         deadline: document.getElementById("deadline").value
     };
 
-    var req = createUPDATERecordRequest(
-        connToken,
-        JSON.stringify(jsonStr),
-        dbName,
-        relName,
-        1
-    );
+    try {
+        var req = createUPDATERecordRequest(
+            connToken,
+            JSON.stringify(jsonStr),
+            dbName,
+            relName,
+            1
+        );
 
-    jQuery.ajaxSetup({async:false});
+        jQuery.ajaxSetup({async:false});
 
-    var result = executeCommandAtGivenBaseUrl(
-        req,
-        "http://api.login2explore.com:5577",
-        "/api/iml"
-    );
+        var result = executeCommandAtGivenBaseUrl(
+            req,
+            "http://api.login2explore.com:5577",
+            "/api/iml"
+        );
 
-    alert("Data Updated Successfully");
-
+        alert("Data Updated Successfully");
+    } catch (e) {
+        alert("Error updating data: " + e.message);
+    }
 }
 
 </script>

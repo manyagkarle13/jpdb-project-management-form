@@ -84,62 +84,66 @@ var dbName = "COLLEGE-DB";
 var relName = "PROJECT-TABLE";
 
 function saveData(){
+    try {
+        var jsonStr = {
+            projectId: document.getElementById("projectId").value,
+            projectName: document.getElementById("projectName").value,
+            assignedTo: document.getElementById("assignedTo").value,
+            assignDate: document.getElementById("assignDate").value,
+            deadline: document.getElementById("deadline").value
+        };
 
-    var jsonStr = {
-        projectId: document.getElementById("projectId").value,
-        projectName: document.getElementById("projectName").value,
-        assignedTo: document.getElementById("assignedTo").value,
-        assignDate: document.getElementById("assignDate").value,
-        deadline: document.getElementById("deadline").value
-    };
+        var req = createPUTRequest(
+            connToken,
+            JSON.stringify(jsonStr),
+            dbName,
+            relName
+        );
 
-    var req = createPUTRequest(
-        connToken,
-        JSON.stringify(jsonStr),
-        dbName,
-        relName
-    );
+        jQuery.ajaxSetup({async:false});
 
-    jQuery.ajaxSetup({async:false});
+        var result = executeCommandAtGivenBaseUrl(
+            req,
+            "http://api.login2explore.com:5577",
+            "/api/iml"
+        );
 
-    var result = executeCommandAtGivenBaseUrl(
-        req,
-        "http://api.login2explore.com:5577",
-        "/api/iml"
-    );
-
-    alert("Data Saved Successfully");
-
+        alert("Data Saved Successfully");
+    } catch (error) {
+        alert("Error saving data: " + error.message);
+    }
 }
 
 function updateData(){
+    try {
+        var jsonStr = {
+            projectId: document.getElementById("projectId").value,
+            projectName: document.getElementById("projectName").value,
+            assignedTo: document.getElementById("assignedTo").value,
+            assignDate: document.getElementById("assignDate").value,
+            deadline: document.getElementById("deadline").value
+        };
 
-    var jsonStr = {
-        projectId: document.getElementById("projectId").value,
-        projectName: document.getElementById("projectName").value,
-        assignedTo: document.getElementById("assignedTo").value,
-        assignDate: document.getElementById("assignDate").value,
-        deadline: document.getElementById("deadline").value
-    };
+        var req = createUPDATERecordRequest(
+            connToken,
+            JSON.stringify(jsonStr),
+            dbName,
+            relName,
+            1
+        );
 
-    var req = createUPDATERecordRequest(
-        connToken,
-        JSON.stringify(jsonStr),
-        dbName,
-        relName,
-        1
-    );
+        jQuery.ajaxSetup({async:false});
 
-    jQuery.ajaxSetup({async:false});
+        var result = executeCommandAtGivenBaseUrl(
+            req,
+            "http://api.login2explore.com:5577",
+            "/api/iml"
+        );
 
-    var result = executeCommandAtGivenBaseUrl(
-        req,
-        "http://api.login2explore.com:5577",
-        "/api/iml"
-    );
-
-    alert("Data Updated Successfully");
-
+        alert("Data Updated Successfully");
+    } catch (error) {
+        alert("Error updating data: " + error.message);
+    }
 }
 
 </script>

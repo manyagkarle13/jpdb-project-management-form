@@ -114,32 +114,61 @@ function saveData(){
 
 function updateData(){
 
-    var jsonStr = {
-        projectId: document.getElementById("projectId").value,
-        projectName: document.getElementById("projectName").value,
-        assignedTo: document.getElementById("assignedTo").value,
-        assignDate: document.getElementById("assignDate").value,
-        deadline: document.getElementById("deadline").value
-    };
+    var projectId = document.getElementById("projectId").value;
+    if (projectId === "") {
+        alert("Project ID is required for update");
+        return;
+    }
 
-    var req = createUPDATERecordRequest(
+    var getReq = createGET_BY_KEYRequest(
         connToken,
-        JSON.stringify(jsonStr),
         dbName,
         relName,
-        1
+        JSON.stringify({projectId: projectId})
     );
 
     jQuery.ajaxSetup({async:false});
 
-    var result = executeCommandAtGivenBaseUrl(
-        req,
+    var getResult = executeCommandAtGivenBaseUrl(
+        getReq,
         "http://api.login2explore.com:5577",
-        "/api/iml"
+        "/api/irl"
     );
 
-    alert("Data Updated Successfully");
+    if (getResult.status === 200) {
+        var data = JSON.parse(getResult.data);
+        var reqId = data.rec_no;
 
+        var jsonStr = {
+            projectId: document.getElementById("projectId").value,
+            projectName: document.getElementById("projectName").value,
+            assignedTo: document.getElementById("assignedTo").value,
+            assignDate: document.getElementById("assignDate").value,
+            deadline: document.getElementById("deadline").value
+        };
+
+        var req = createUPDATERecordRequest(
+            connToken,
+            JSON.stringify(jsonStr),
+            dbName,
+            relName,
+            reqId
+        );
+
+        var updateResult = executeCommandAtGivenBaseUrl(
+            req,
+            "http://api.login2explore.com:5577",
+            "/api/iml"
+        );
+
+        if (updateResult.status === 200) {
+            alert("Data Updated Successfully");
+        } else {
+            alert("Failed to Update Data");
+        }
+    } else {
+        alert("Project ID not found in database");
+    }
 }
 
 </script>
